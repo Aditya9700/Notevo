@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+
 # Notevo — Production Ready
 
 A beautiful, real-time note-taking application with rich-text editing, folder organization, and collaborative features.
