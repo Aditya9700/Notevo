@@ -1,0 +1,32 @@
+{
+  "name": "notevo",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": {
+      "description": "Supabase project URL"
+    },
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": {
+      "description": "Supabase anonymous key (safe to expose to frontend)"
+    },
+    "SUPABASE_SERVICE_ROLE_KEY": {
+      "description": "Supabase service role key (NEVER expose publicly, server-side only)"
+    },
+    "NEXT_PUBLIC_SOCKET_URL": {
+      "description": "Socket.IO server URL for real-time collaboration"
+    },
+    "SOCKET_SECRET": {
+      "description": "Socket.IO secret for authentication"
+    },
+    "NEXT_PUBLIC_APP_URL": {
+      "description": "Your application's public URL"
+    }
+  },
+  "functions": {
+    "api/**": {
+      "runtime": "nodejs20.x"
+    }
+  }
+}

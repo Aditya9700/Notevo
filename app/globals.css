@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background:     0 0% 98%;
+    --foreground:     240 10% 8%;
+    --card:           0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover:        0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --primary:        258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:      240 5% 96%;
+    --secondary-foreground: 240 6% 20%;
+    --muted:          240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent:         258 90% 97%;
+    --accent-foreground: 258 80% 40%;
+    --destructive:    0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border:         240 6% 90%;
+    --input:          240 6% 90%;
+    --ring:           258 90% 66%;
+    --radius:         0.625rem;
+
+    --sidebar-w: 260px;
+    --notelist-w: 300px;
+  }
+
+  .dark {
+    --background:     240 10% 7%;
+    --foreground:     0 0% 95%;
+    --card:           240 10% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover:        240 10% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary:        258 90% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:      240 6% 15%;
+    --secondary-foreground: 240 5% 80%;
+    --muted:          240 6% 15%;
+    --muted-foreground: 240 5% 55%;
+    --accent:         258 50% 18%;
+    --accent-foreground: 258 90% 80%;
+    --destructive:    0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border:         240 6% 18%;
+    --input:          240 6% 18%;
+    --ring:           258 90% 66%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+
+  /* Tiptap editor styles */
+  .ProseMirror {
+    @apply outline-none min-h-[60vh];
+  }
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-muted-foreground;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+  .ProseMirror h1 { @apply text-3xl font-bold font-playfair mb-3 mt-6; }
+  .ProseMirror h2 { @apply text-2xl font-semibold font-playfair mb-2 mt-5; }
+  .ProseMirror h3 { @apply text-xl font-semibold mb-2 mt-4; }
+  .ProseMirror p  { @apply mb-3 leading-relaxed; }
+  .ProseMirror ul { @apply list-disc pl-6 mb-3; }
+  .ProseMirror ol { @apply list-decimal pl-6 mb-3; }
+  .ProseMirror li { @apply mb-1; }
+  .ProseMirror blockquote {
+    @apply border-l-4 border-primary/40 pl-4 italic text-muted-foreground my-4;
+  }
+  .ProseMirror code {
+    @apply bg-muted font-mono text-sm px-1.5 py-0.5 rounded;
+  }
+  .ProseMirror pre {
+    @apply bg-muted rounded-lg p-4 mb-3 overflow-x-auto;
+  }
+  .ProseMirror pre code { @apply bg-transparent p-0; }
+  .ProseMirror mark { @apply bg-yellow-200 dark:bg-yellow-900/50; }
+  .ProseMirror a    { @apply text-primary underline underline-offset-2; }
+  .ProseMirror hr   { @apply border-border my-6; }
+
+  /* Task list */
+  .ProseMirror ul[data-type="taskList"] { @apply list-none pl-0; }
+  .ProseMirror ul[data-type="taskList"] li {
+    @apply flex items-start gap-2;
+  }
+  .ProseMirror ul[data-type="taskList"] li label {
+    @apply mt-1 flex-shrink-0;
+  }
+  .ProseMirror ul[data-type="taskList"] li > div { @apply flex-1; }
+}
+
+@layer utilities {
+  .font-playfair { font-family: var(--font-playfair), serif; }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  /* Brand gradient background */
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255,255,255,0.6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .dark .glass {
+    background: rgba(18,18,20,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .glass-card { @apply glass rounded-2xl shadow-sm p-6 }
+  .glass-modal { @apply glass rounded-2xl shadow-lg p-5 }
+
+  /* Smooth transitions */
+  .transition-smooth { transition: all 180ms cubic-bezier(.2,.9,.2,1) }
+
+  /* autosave spinner */
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Subtle UI animations */
+  @keyframes blob {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(18px, -22px) scale(1.04); }
+    66% { transform: translate(-14px, 16px) scale(0.96); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(48px);
+    opacity: 0.35;
+    animation: blob 18s ease-in-out infinite;
+  }
+  .blob-1 { width: 340px; height: 340px; animation-delay: 0s; }
+  .blob-2 { width: 420px; height: 420px; animation-delay: 2s; }
+  .blob-3 { width: 260px; height: 260px; animation-delay: 4s; }
+
+  .fade-in { animation: fade-in 400ms ease-out both; }
+  .fade-in-up { animation: fade-in-up 500ms ease-out both; }
+  .float-slow { animation: float-slow 8s ease-in-out infinite; }
+}
