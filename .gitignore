@@ -43,8 +43,8 @@ next-env.d.ts
 Thumbs.db
 
 # Yarn
-.yarn/cache/
-.yarn/install-state.gz
+.yarn/
+.yarnrc.yml
 
 # Socket.IO server cache
 .socket-io/
