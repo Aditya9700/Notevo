@@ -1,20 +1,20 @@
-<<<<<<< HEAD
 
 # Notevo — Production Ready
 
 A beautiful, real-time note-taking application with rich-text editing, folder organization, and collaborative features.
 
+Live Deployment : https://notevo-1234.vercel.app/
 ## Features
 
-✨ **Rich-text editing** — Full formatting support with Tiptap editor
-🗂️ **Folder organization** — Categorize notes with custom colors and icons
-🏷️ **Tags & search** — Find notes instantly with powerful search
-📌 **Pinned notes** — Keep important notes at the top
-🌙 **Dark mode** — Beautiful light and dark themes
-🔄 **Real-time sync** — Live updates via Socket.IO
-👥 **Collaboration** — See who's editing in real-time
-🔗 **Share links** — Generate public links to share notes
-📱 **Responsive design** — Works on desktop and mobile
+ **Rich-text editing** — Full formatting support with Tiptap editor
+ **Folder organization** — Categorize notes with custom colors and icons
+ **Tags & search** — Find notes instantly with powerful search
+ **Pinned notes** — Keep important notes at the top
+ **Dark mode** — Beautiful light and dark themes
+ **Real-time sync** — Live updates via Socket.IO
+ **Collaboration** — See who's editing in real-time
+ **Share links** — Generate public links to share notes
+ **Responsive design** — Works on desktop and mobile
 
 ## Tech Stack
 
@@ -248,26 +248,7 @@ Socket.IO provides:
 
 MIT License — feel free to use this project for personal or commercial purposes.
 
-## Support
 
-- 📧 Email: support@notevo.com
-- 💬 Discussions: Open an issue on GitHub
-- 📚 Docs: See [DEPLOYMENT.md](./DEPLOYMENT.md) and [PRODUCTION_CHECKLIST.md](./PRODUCTION_CHECKLIST.md)
+-  Docs: See [DEPLOYMENT.md](./DEPLOYMENT.md) and [PRODUCTION_CHECKLIST.md](./PRODUCTION_CHECKLIST.md)
 
-## Changelog
 
-### v0.1.0 (Production Release)
-
-- ✅ All console logs removed
-- ✅ Dependencies updated to secure versions
-- ✅ Environment variables properly configured
-- ✅ Production build verified working
-- ✅ Vercel deployment configured
-- ✅ Deployment documentation complete
-- ✅ Production checklist created
-
----
-
-**Status**: Production Ready ✅
-**Last Updated**: May 6, 2026
-**Deployed**: Ready for deployment
